@@ -61,7 +61,29 @@ RealCall类并不复杂，有两个最重要的方法，execute() 和 enqueue()�
     * 如有 response body 在3的基础上构建新的response
  
 ### glide 
+* Glide.with
+    * 创建Glide实例
+    * 获取RequestManager
+* requestManager.load
+    * 获取RequestBuilder
+    * 生成Request
+* request.into
+    * 生成 Target
+    * 调用 request.begin 启动加载请求
+    * 调用 Engine.load 加载请求
+    * 构建EngineJob 使用线程池启动 DecodeJob
+    * 通过原始数据选取合适的ModelLoader
+    * 使用DateFetcher 加载原始数据
+    * 使用编码器将数据写入本地文件缓存
+    * 根据原始数据类型 选用合适的解码器
+    * 将原始数据按照图片大小以及Option按需加载
+    * 将资源缓存至内存缓存
+    * 将图片设置到imageView上
 ### recyclerview  
+* mAttachedScrap mChangedScrap 
+* mCachedViews DEFAULT_CACHE_SIZE =2 从屏幕上完全移除的viewHolder 
+* mViewCacheExtension 自定义缓存
+* mRecyclerPool DEFAULT_MAX_SCRAP = 5 如果mCachedViews 
 ### imageloader
 
 ## Conference&MediaSDK
