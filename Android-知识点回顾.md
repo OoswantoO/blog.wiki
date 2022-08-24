@@ -10,7 +10,7 @@ FLAG_ACTIVITY_NEW_TASK
 FLAG_ACTIVITY_SINGLE_TOP
 FLAG_ACTIVITY_CLEAR_TOP
 
-5. handler looper 机制原理
+5. handler looper 机制原理  底层是如何绑定线程的
 
 
 6. 事件分发
@@ -147,8 +147,6 @@ RealCall类并不复杂，有两个最重要的方法，execute() 和 enqueue()�
 #### zjdf
 有朋 迈点
 
-先之学院
-* [复用 RecycledViewPool] 首页课程卡片 不同recyelerview 存在相同itemType
 * 边下边播 
 
 * HLS TS文件  m3u8
@@ -157,5 +155,9 @@ RealCall类并不复杂，有两个最重要的方法，execute() 和 enqueue()�
 
 #### cpkj
 
-
+内存优化
+|公司|项目|优化类型|实现|效果|
+|---|---|---|---|---|
+||先之学院|内存优化|[复用 RecycledViewPool] 首页课程卡片 不同recyelerview 存在相同itemType|首页更流畅
+||世尊慈航|内存优化|日历控件 是用viewpager 加 1000个 item 生成的 RecyclerView +  双向链表 /动态load page
 
