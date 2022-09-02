@@ -173,9 +173,31 @@ RealCall类并不复杂，有两个最重要的方法，execute() 和 enqueue()�
 
 #### cpkj
 
-内存优化
-|公司|项目|优化类型|实现|效果|
-|---|---|---|---|---|
-||先之学院|内存优化|[复用 RecycledViewPool] 首页课程卡片 不同recyelerview 存在相同itemType|首页更流畅
-||世尊慈航|内存优化|日历控件 是用viewpager 加 1000个 item 生成的 RecyclerView +  双向链表 /动态load page
+## 内存优化
+### caipu
+爆炸物检测
+
+图像还原算法 使用尽可能小的基础数据类型进行运算 而不是封装类型
+
+区域范围 圆形->方形
+
+使用jni 调用颜色模型转换算法
+
+缓存蓝牙设备信息 加速重连
+
+### yanchuan
+[绘制优化]悬浮动画 gif -> lottile 
+[绘制优化]日历控件 是用viewpager 加 1000个 item 生成的 RecyclerView +  ArrayList 动态加载更多
+
+### dongfang
+[启动优化] 推迟第三方sdk初始化时间  Application 瘦身(静态变量,业务动作,耗时操作) 地图ipo  MainActivity 减少onCreate方法工作量(布局复杂度 层级 耗时操作)  
+[绘制优化] 图标 png->svg
+[内存优化] 首页多个recyclerview 存在样式一样的 item 复用同一个RecycledViewPool
+[省流]接口本地 文件缓存 每个证书课程一般不会变动  本地缓存课程列表json  + 版本号 课程更新的时候 同时修改版本号
+[接口key精简]
+
+[增量更新 本地功能验证可行 需要服务器支持] 
+[未落地 GraphQL]
+
+### zhongruan
 
