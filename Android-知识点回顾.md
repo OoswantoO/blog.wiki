@@ -1,6 +1,6 @@
 
 ## Android
-4. activity启动模式 举例 
+### activity启动模式 举例 
 standard 每次调用 startActivity都创建
 singleTop 栈顶复用 onNewInstance activity内部fragment 可以通过startActivity传递参数 
 singleTask clean top 多activity 填写信息表单 最后一步确认
@@ -10,81 +10,31 @@ FLAG_ACTIVITY_NEW_TASK
 FLAG_ACTIVITY_SINGLE_TOP
 FLAG_ACTIVITY_CLEAR_TOP
 
-5. handler looper 机制原理  底层是如何绑定线程的
+### handler looper 机制原理  底层是如何绑定线程的
+### MVC MVP MVVM
 
+面向对象六大原则
+* 单一职责原则：一个类中应该是一组相关性很高的函数，数据的封装。两个完全不一样的功能就不应该放在一个类中。
+* 开闭原则：对修改封闭，对扩展放开。里氏替换原则：抽象和继承；所有引用基类的地方必须能透明的使用其子类的对象。
+* 里氏替换原则：抽象和继承；所有引用基类的地方必须能透明的使用其子类的对象。
+* 依赖倒置原则：抽象不应该依赖细节，细节应该依赖抽象。
+* 接口隔离原则：将大接口改成多个小接口。
+* 迪米特原则：也称为最少知识原则，一个对象应该对另一个对象有最少的了解。
 
-6. 事件分发
+### 事件分发
 
-### 第三方源码阅读 
-#### okhttp 
-Call  Dispatcher
-##### OkHttpClient
-这个是整个OkHttp的核心管理类，所有的内部逻辑和对象归OkHttpClient统一来管理，它通过Builder构造器生成，构造参数和类成员很多，这里先不做具体的分析。
-##### Request 和Response
-Request是我们发送请求封装类，内部有url, header , method，body等常见的参数，Response是请求的结果，包含code, message, header,body ；这两个类的定义是完全符合Http协议所定义的请求内容和响应内容。
-##### RealCall
-负责请求的调度（同步的话走当前线程发送请求，异步的话则使用OkHttp内部的线程池进行）；同时负责构造内部逻辑责任链，并执行责任链相关的逻辑，直到获取结果。虽然OkHttpClient是整个OkHttp的核心管理类，但是真正发出请求并且组织逻辑的是RealCall类，它同时肩负了调度和责任链组织的两大重任，接下来我们来着重分析下RealCall类的逻辑。
-RealCall类并不复杂，有两个最重要的方法，execute() 和 enqueue()，一个是处理同步请求，一个是处理异步请求。跟进enqueue的源码后发现，它只是通过异步线程和callback做了一个异步调用的封装，最终逻辑还是会调用到execute()这个方法，然后调用了getResponseWithInterceptorChain()获得请求结果。
-
-* client.interceptors
-* RetryAndFollowUpInterceptor
-    * 当请求内部抛出异常时，判定是否需要重试
-        * 规则1: client的retryOnConnectionFailure参数设置为false，不进行重试
-        * 规则2: 请求的body已经发出，不进行重试
-        * 规则3: 特殊的异常类型不进行重试（如ProtocolException，SSLHandshakeException等）
-        * 规则4: 没有更多的route（包含proxy和inetaddress），不进行重试
-    * 当响应结果是3xx重定向时，构建新的请求并发送请求
-* BridgeInterceptor
-    * 负责把用户构造的请求转换为发送到服务器的请求 、把服务器返回的响应转换为用户友好的响应，是从应用程序代码到网络代码的桥梁
-    * 设置内容长度，内容编码
-    * 设置gzip压缩，并在接收到内容后进行解压。省去了应用层处理数据解压的麻烦
-    * 添加cookie
-    * 设置其他报头，如User-Agent,Host,Keep-alive等。其中Keep-Alive是实现连接复用的必要步骤
-* CacheInterceptor
-    * 通过Request尝试到Cache中拿缓存，当然前提是OkHttpClient中配置了缓存，默认是不支持的。
-    * 根据response,time,request创建一个缓存策略，用于判断怎样使用缓存。
-    * 如果缓存策略中设置禁止使用网络，并且缓存又为空，则构建一个Response直接返回，注意返回码=504
-    * 缓存策略中设置不使用网络，但是又缓存，直接返回缓存
-    * 接着走后续过滤器的流程，chain.proceed(networkRequest)
-    * 当缓存存在的时候，如果网络返回的Resposne为304，则使用缓存的Resposne。
-    * 构建网络请求的Resposne
-    * 当在OkHttpClient中配置了缓存，则将这个Resposne缓存起来。
-    * 缓存起来的步骤也是先缓存header，再缓存body。
-    * 返回Resposne
-* ConnectInterceptor
-    * 
-* client.networkInterceptors
-* CallServerInterceptor
-    * 向服务器发送 request header
-    * 如果有 request body 向服务器发送
-    * 读取 response header 构造Response
-    * 如有 response body 在3的基础上构建新的response
- 
-### glide 
-* Glide.with
-    * 创建Glide实例
-    * 获取RequestManager
-* requestManager.load
-    * 获取RequestBuilder
-    * 生成Request
-* request.into
-    * 生成 Target
-    * 调用 request.begin 启动加载请求
-    * 调用 Engine.load 加载请求
-    * 构建EngineJob 使用线程池启动 DecodeJob
-    * 通过原始数据选取合适的ModelLoader
-    * 使用DateFetcher 加载原始数据
-    * 使用编码器将数据写入本地文件缓存
-    * 根据原始数据类型 选用合适的解码器
-    * 将原始数据按照图片大小以及Option按需加载
-    * 将资源缓存至内存缓存
-    * 将图片设置到imageView上
-### recyclerview  
-* mAttachedScrap mChangedScrap 
-* mCachedViews DEFAULT_CACHE_SIZE =2 从屏幕上完全移除的viewHolder 
-* mViewCacheExtension 自定义缓存
-* mRecyclerPool DEFAULT_MAX_SCRAP = 5 如果mCachedViews 
-### imageloader
+### 设计模式
+1. 建造者模式 builder Dialog
+2. 单例模式 ActivityManager AccessibilityManager
+3. 原型模式 实现 Cloneable intent clone
+4. 工厂方法 BitmapFactory 静态工厂
+5. 策略模式 动画差值器 线程池创建
+6. 责任链 触摸事件下发
+7. 观察者模式 ListView adapter
+8. 模板方法  AsyncTask Activity
+9. 代理模式 WindowManagerImpl->WindowManagerGlobal
+10. 装饰器模式 ContextThemeWrapper 
+11. 外观模式 sdk 对外 api
 
 ## Conference&MediaSDK
 
